@@ -2,7 +2,7 @@
 # (-static-libstdc++), from the GCC release that devtoolset 9 is based on
 NAME=libstdcxx
 VERSION=9.3.0
-URL=https://ftpmirror.gnu.org/gcc/gcc-$VERSION/gcc-$VERSION.tar.gz
+URL=https://ftp.gnu.org/gnu/gcc/gcc-$VERSION/gcc-$VERSION.tar.gz
 SHA256=5258a9b6afe9463c2e56b9e8355b1a4bee125ca828b8078f910303bc2ef91fa6
 
 function build()
