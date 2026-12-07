@@ -21,7 +21,7 @@ COPY base/centos7.sh /tmp/
 RUN /tmp/centos7.sh && rm /tmp/centos7.sh
 
 FROM toolchain-centos7 AS cmake-centos7
-ARG CMAKE_VERSION=4.5.0 CMAKE_SHA256=424352d6133e8455e020da787008e8dc67abb18820af3532572ab35657e49213
+ARG CMAKE_VERSION=4.5.1 CMAKE_SHA256=a79bf33cbe05686fdf79c2bbbcfe5e8e62ad16d3d540fa737cbedfeed41fb69e
 COPY base/cmake.sh /tmp/
 RUN /tmp/cmake.sh && rm /tmp/cmake.sh
 
@@ -33,7 +33,7 @@ COPY base/alpine.sh /tmp/
 RUN /tmp/alpine.sh && rm /tmp/alpine.sh
 
 FROM base-${DISTRO} AS base
-ARG CCACHE_VERSION=4.14.3
+ARG CCACHE_VERSION=4.14.4
 COPY hbb/activate_func.sh hbb/activate-exec /hbb/
 COPY hbb/hbb-activate /hbb/activate
 COPY hbb/libcheck hbb/hardening-check hbb/setuser /hbb/bin/
@@ -42,8 +42,8 @@ COPY hbb/shlib-activate /hbb_shlib/activate
 COPY build-dep /usr/local/bin/
 RUN set -eux; \
 	case "$(uname -m)" in \
-	x86_64) sha=d553fac006ed93a37342cee9228cf4e13dd66690fa1a8075c54c7bace9b72ae6 ;; \
-	aarch64) sha=f13e56bdb02f62b6f08f54ac527a0a7674dff22ea607167f33621fe2f2ded37b ;; \
+	x86_64) sha=fd8e69ccb112308b60e4d2af96dab4f862f92118d115a10510bd6bfd8f52285b ;; \
+	aarch64) sha=d8b20d0a43eba8c22b83c6a22ab5f752493f9daf510fc5c1439231ec622b36fb ;; \
 	esac; \
 	file=ccache-$CCACHE_VERSION-linux-$(uname -m)-musl-static.tar.xz; \
 	curl -fsSL -o /tmp/$file https://github.com/ccache/ccache/releases/download/v$CCACHE_VERSION/$file; \
@@ -103,7 +103,7 @@ RUN build-dep libssh2
 
 # Rust, for YJIT
 FROM base AS rust
-ARG RUST_VERSION=1.100.0 RUSTUP_VERSION=1.29.3
+ARG RUST_VERSION=1.100.1 RUSTUP_VERSION=1.29.3
 ENV RUSTUP_HOME=/usr/local/rustup CARGO_HOME=/usr/local/cargo
 RUN set -eux; \
 	libc=gnu; [ -f /etc/alpine-release ] && libc=musl; \
