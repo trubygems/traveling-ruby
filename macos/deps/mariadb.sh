@@ -1,11 +1,11 @@
 # https://mariadb.com/downloads/connectors/connectors-data-access/c-connector
 # Stands in for the MySQL client library: the mysql2 gem builds against either
 NAME=mariadb
-VERSION=3.4.11
+VERSION=3.4.12
 URL=https://archive.mariadb.org/connector-c-$VERSION/mariadb-connector-c-$VERSION-src.tar.gz
 # The newest release, for scripts/update-deps.sh: <page> <regex>
 LATEST='https://archive.mariadb.org/ connector-c-(?<version>3\.4\.\d+)/'
-SHA256=521c0712e9291fa96558df9e2ff431376a3a79329f13751896b694cae12765b4
+SHA256=212f15c99175e4b167c765576bec69f893809099957f78fca29b4f1b921c09d7
 DEPS="cmake openssl"
 
 function build()

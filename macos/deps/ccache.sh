@@ -1,10 +1,10 @@
 # https://github.com/ccache/ccache/releases
 NAME=ccache
-VERSION=4.14.3
+VERSION=4.14.4
 URL=https://github.com/ccache/ccache/releases/download/v$VERSION/ccache-$VERSION-darwin.tar.gz
 # The newest release, for scripts/update-deps.sh: <page> <regex>
 LATEST='https://api.github.com/repos/ccache/ccache/releases?per_page=100 "tag_name":\s*"v(?<version>\d+\.\d+\.\d+)"'
-SHA256=764dd2a8100ff83e6bbd7b9a1e2016cc401be34bee8a70ea99698186622c34d5
+SHA256=de1429cbcd37d761c5b01153aa99f6f7df7b9a6796d0bd6661bea72782954c72
 DEPS=
 
 # Upstream's universal binary. internal/bin/cc uses it for every later unit.
