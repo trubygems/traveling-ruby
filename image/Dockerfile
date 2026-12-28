@@ -21,7 +21,7 @@ COPY base/centos7.sh /tmp/
 RUN /tmp/centos7.sh && rm /tmp/centos7.sh
 
 FROM toolchain-centos7 AS cmake-centos7
-ARG CMAKE_VERSION=4.5.0 CMAKE_SHA256=424352d6133e8455e020da787008e8dc67abb18820af3532572ab35657e49213
+ARG CMAKE_VERSION=4.5.2 CMAKE_SHA256=643d30d1e939eaf827a9a8c4f1ec3ff67c2f6df9f8b90dc523f2c37eb545a2a7
 COPY base/cmake.sh /tmp/
 RUN /tmp/cmake.sh && rm /tmp/cmake.sh
 
@@ -33,7 +33,7 @@ COPY base/alpine.sh /tmp/
 RUN /tmp/alpine.sh && rm /tmp/alpine.sh
 
 FROM base-${DISTRO} AS base
-ARG CCACHE_VERSION=4.14.3
+ARG CCACHE_VERSION=4.14.4
 COPY hbb/activate_func.sh hbb/activate-exec /hbb/
 COPY hbb/hbb-activate /hbb/activate
 COPY hbb/libcheck hbb/hardening-check hbb/setuser /hbb/bin/
@@ -42,8 +42,8 @@ COPY hbb/shlib-activate /hbb_shlib/activate
 COPY build-dep /usr/local/bin/
 RUN set -eux; \
 	case "$(uname -m)" in \
-	x86_64) sha=d553fac006ed93a37342cee9228cf4e13dd66690fa1a8075c54c7bace9b72ae6 ;; \
-	aarch64) sha=f13e56bdb02f62b6f08f54ac527a0a7674dff22ea607167f33621fe2f2ded37b ;; \
+	x86_64) sha=fd8e69ccb112308b60e4d2af96dab4f862f92118d115a10510bd6bfd8f52285b ;; \
+	aarch64) sha=d8b20d0a43eba8c22b83c6a22ab5f752493f9daf510fc5c1439231ec622b36fb ;; \
 	esac; \
 	file=ccache-$CCACHE_VERSION-linux-$(uname -m)-musl-static.tar.xz; \
 	curl -fsSL -o /tmp/$file https://github.com/ccache/ccache/releases/download/v$CCACHE_VERSION/$file; \
@@ -103,16 +103,16 @@ RUN build-dep libssh2
 
 # Rust, for YJIT
 FROM base AS rust
-ARG RUST_VERSION=1.100.0 RUSTUP_VERSION=1.29.3
+ARG RUST_VERSION=1.101.0 RUSTUP_VERSION=1.29.4
 ENV RUSTUP_HOME=/usr/local/rustup CARGO_HOME=/usr/local/cargo
 RUN set -eux; \
 	libc=gnu; [ -f /etc/alpine-release ] && libc=musl; \
 	target=$(uname -m)-unknown-linux-$libc; \
 	case "$target" in \
-	x86_64-unknown-linux-gnu) sha=b1c8cb14e30889e7e2999e6b69e62d9e9b9ffc0f4df8180564d306d9680e6c55 ;; \
-	aarch64-unknown-linux-gnu) sha=9f608c142e0e38a78957d0661ba1dfaf0b6fb37184cfaa4b9a0aa57af6184282 ;; \
-	x86_64-unknown-linux-musl) sha=1552169aba2836777136ccff7a381e95c17233b5d8250cd5e10ae3cb971bfcfc ;; \
-	aarch64-unknown-linux-musl) sha=956deacdc27ab82ae7ac821d5d3e9e95e4795d476d17efe99743bb8531ca1031 ;; \
+	x86_64-unknown-linux-gnu) sha=dd881cd289f588cae10e098b675fe77e2dc66cba7246a2ef2381f33a0f363c13 ;; \
+	aarch64-unknown-linux-gnu) sha=62688ed6e38d7331725d3d7d6029811188350be85d74f07f6edf22929a8a9125 ;; \
+	x86_64-unknown-linux-musl) sha=a397e77f0ad7c5238e11a33ac1b3dfe93afe226fe58eea5193b137046c9e1fce ;; \
+	aarch64-unknown-linux-musl) sha=d1a89ace81f633bc00a712e34a95fb4131609ac7f1f1719657742709b18116c7 ;; \
 	esac; \
 	curl -fsSL -o /tmp/rustup-init https://static.rust-lang.org/rustup/archive/$RUSTUP_VERSION/$target/rustup-init; \
 	echo "$sha  /tmp/rustup-init" | sha256sum -c -; \

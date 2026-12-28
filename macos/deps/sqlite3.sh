@@ -1,11 +1,11 @@
 # https://www.sqlite.org/download.html
 NAME=sqlite3
-VERSION=3540100
+VERSION=3550000
 YEAR=2026
 URL=https://www.sqlite.org/$YEAR/sqlite-autoconf-$VERSION.tar.gz
 # The newest release, for scripts/update-deps.sh: <page> <regex>
 LATEST='https://www.sqlite.org/download.html (?<year>\d{4})/sqlite-autoconf-(?<version>\d{7})\.tar\.gz'
-SHA256=926ef8d3eab93fbf6e06011901273eec076b25594a4e1cdadd50c987f4f6d64e
+SHA256=1d9c4569215c99f8e8e1c4a8aa405a89105de45bb1ce010a6bfba9dfa74049e8
 DEPS=
 
 function build()
